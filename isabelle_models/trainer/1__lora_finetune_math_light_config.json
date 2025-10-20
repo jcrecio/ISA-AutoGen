@@ -1,0 +1,74 @@
+{
+    "training": {
+        "dataset_file": "afp_extractions_reasoning.jsonl",
+        "training_type": "math",
+        "messages": [
+            {
+                "role": "system",
+                "content": "You are an expert in Isabelle/HOL proof generation. Given a theorem statement, provide a clean, valid Isabelle/HOL proof."
+            },
+            {
+                "role": "user",
+                "content": "Theorem: {theorem}"
+            },
+            {
+                "role": "assistant",
+                "content": "{proof}"
+            }
+        ]
+    },
+    "peft_config": {
+        "r": 16,
+        "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+            "lm_head"
+        ],
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "bias": "none",
+        "use_gradient_checkpointing": "unsloth",
+        "random_state": 3407,
+        "use_rslora": false,
+        "loftq_config": null
+    },
+    "dataset_config": {
+        "test_size": 0.1
+    },
+    "training_args": {
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "gradient_checkpointing": true,
+        "warmup_ratio": 0.1,
+        "max_steps": 60,
+        "learning_rate": 2e-4,
+        "logging_steps": 10,
+        "optim": "adamw_8bit",
+        "weight_decay": 0.01,
+        "lr_scheduler_type": "linear",
+        "seed": 3407,
+        "output_dir": "outputs",
+        "report_to": "none",
+        "save_strategy": "steps",
+        "save_steps": 50,
+        "eval_strategy": "steps",
+        "eval_steps": 50,
+        "dataloader_num_workers": 4,
+        "remove_unused_columns": false,
+        "dataset_text_field": "text"
+    },
+    "trainer_config": {
+        "model": "model",
+        "tokenizer": "tokenizer",
+        "dataset_text_field": "text",
+        "max_seq_length": 2048,
+        "dataset_num_proc": 4,
+        "packing": true
+    },
+    "save_method": "merged_16bit"
+}

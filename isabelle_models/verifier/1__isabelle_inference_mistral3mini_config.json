@@ -1,0 +1,41 @@
+{
+  "model_config": {
+    "unsloth": true,
+    "base_only": false,
+    "base_model": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+    "lora_model": null,
+    "prompt_style": "math"
+  },
+  "paths": {
+    "isabelle_path": "/home/jcrecio/repos/Isabelle2024/bin/isabelle",
+    "afp_extractions_folder": "/home/jcrecio/repos/isabelle-proof-generator/afp_extractions/afp_extractions",
+    "afp_extractions_original": "/home/jcrecio/repos/isabelle-proof-generator/afp-current-extractions"
+  },
+  "processing_config": {
+    "repair_proof_attempts": 3,
+    "verbose": true,
+    "with_rag": false,
+    "max_new_tokens": 2048
+  },
+  "model_settings": {
+    "max_seq_length": 4096,
+    "load_in_4bit": true,
+    "torch_dtype": "torch.float16",
+    "device": "cuda"
+  },
+  "rag_config": {
+    "enabled": false,
+    "repo_id": "jcrecio/afp_rag",
+    "embedding_model_name": "thenlper/gte-large",
+    "sentence_transformer_model": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "prompts": {
+    "math_style": "You are now an specialized agent to infer proofs for problems, theorem statements or lemmas written in Isabelle/HOL.\n[INST]Infer a proof for the following Isabelle/HOL lemma: {}. Answer only with an Isabelle/HOL proof.[/INST]\n",
+    "math_style_history": "{history} [INST]Try again to infer a proof  taking into account the provided feedback from previous attempts. Answer only with an Isabelle/HOL proof.[/INST]",
+    "reasoning_style": "Below is an instruction that describes a task, paired with an input that provides further context.\nWrite a response that appropriately completes the request.\nBefore answering, think carefully about the question and create a step-by-step chain of thoughts to ensure a logical and accurate response.\n\n### Instruction:\nYou are now an specialized agent to infer proofs for problems, theorem statements and lemmas written in Isabelle/HOL.\nInfer a proof for the following Isabelle/HOL theorem statement. After thinking, respond only with the pure Isabelle/HOL proof.\n\n### Theorem statement:\n{}\n\n### Proof:\n<think>{}",
+    "reasoning_style_history": "Below is an instruction that describes a task, paired with an input that provides further context.\nWrite a response that appropriately completes the request.\nBefore answering, think carefully about the question and create a step-by-step chain of thoughts to ensure a logical and accurate response.\n\n### Instruction:\nYou are now an specialized agent to infer proofs for problems, theorem statements and lemmas written in Isabelle/HOL.\nInfer a proof for the following Isabelle/HOL theorem statement. After thinking, respond only with the pure Isabelle/HOL proof.\n\n### Theorem statement:\n{}\n\n### Proof:\n<think>{}"
+  },
+  "display":{
+    "ground_proof": false
+  }
+}
